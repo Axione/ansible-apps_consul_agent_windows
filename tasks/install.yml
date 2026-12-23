@@ -51,7 +51,7 @@
   check_mode: false
   when: consul_info.stat.exists
 
-# The first line of the output is "Consul v1.16.1"
+# The first line of the output is "Consul v2.1.1"
 - name: "Download and unarchive"
   when: (__consul_win_current.stdout_lines | default([''], true) | first | trim) != 'Consul v' ~ consul_win_version
   block:

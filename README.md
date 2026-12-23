@@ -46,7 +46,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 | `consul_win_install_path` | `c:\\consul` | Base directory. |
 | `consul_win_configd_path` | `<consul_win_install_path>\consul.d` | Configuration directory, readable by SYSTEM and Administrators only. |
 | `consul_win_bin_path` | `<consul_win_install_path>` | Directory of `consul.exe`. |
-| `consul_win_version` | `1.16.1` | Release to install. |
+| `consul_win_version` | `2.1.1` | Release to install. |
 | `consul_win_pkg` | `consul_<version>_windows_amd64.zip` | Archive name. |
 | `consul_win_zip_url` | HashiCorp release URL | URL of the archive. |
 | `consul_win_checksum_url` | `consul_<version>_SHA256SUMS` next to the archive | SHA256 list used to check the archive. Set it to an empty string for a mirror which does not provide this file. |
