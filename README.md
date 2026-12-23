@@ -18,6 +18,7 @@ Installs a HashiCorp Consul agent on Windows from the official release, deploys 
 Compares the version reported by the installed `consul.exe` with `consul_win_version` and, only when they differ, downloads the release archive, checks its SHA256 and replaces the binary. Then deploys `consul.hcl` and the optional JSON files, and creates and starts the `Consul-service` service with NSSM. A change of the configuration or of the service options restarts the agent.
 
 ## Requirements
+
 - Collections `ansible.windows` and `community.windows`
 - NSSM on the host (`nssm.exe` in the PATH), installed for example by `ansible-apps_nssm_windows`
 
@@ -30,6 +31,13 @@ Compares the version reported by the installed `consul.exe` with `consul_win_ver
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
+
+### Source of the files
+
+| Variable | Default | Description |
+|----------|---------|--------------|
+| `consul_win_install_origin` | `internet` | `internet`: download, `local`: copy the file from the controller. |
+| `consul_win_local_files` | see defaults | File on the controller, used when `consul_win_install_origin` is `local`. Its checksum is not verified. |
 
 ### Install
 
@@ -73,7 +81,7 @@ See [variables](/defaults/main.yml) for the full list with raw defaults.
 
 ## Generated files layout
 
-```
+```text
 {{ consul_win_bin_path }}\consul.exe
 {{ consul_win_configd_path }}\consul.hcl
 {{ consul_win_configd_path }}\<key>.json   (one per consul_win_agent_config_d entry)

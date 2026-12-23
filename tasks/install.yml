@@ -75,6 +75,15 @@
       delay: 5
       changed_when: false
       check_mode: false
+      when: consul_win_install_origin == 'internet'
+
+    - name: "Copy the archive from the controller"
+      ansible.windows.win_copy:
+        src: "{{ consul_win_local_files }}"
+        dest: "{{ consul_temp_dir.path }}\\{{ consul_win_pkg }}"
+      changed_when: false
+      check_mode: false
+      when: consul_win_install_origin == 'local'
 
     - name: "Unarchive binary"
       community.windows.win_unzip:
